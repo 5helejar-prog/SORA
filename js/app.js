@@ -11,7 +11,3 @@ function mostrarAlerta(mensaje, tipo = 'success') {
   setTimeout(() => alerta.classList.add('d-none'), 4000);
 }
 
-document.getElementById('form-reserva').addEventListener('submit', function(e) {
-  e.preventDefault();
-  mostrarAlerta('¡Formulario validado! Listo para conectar con Supabase.', 'success');
-});
