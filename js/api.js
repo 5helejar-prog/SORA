@@ -17,7 +17,7 @@ async function cargarConciertos() {
   }
 
   const tbody = document.getElementById('tabla-conciertos');
-  const select = document.getElementById('concierto_id');
+const select = document.getElementById('reserva-concierto');
 
   tbody.innerHTML = '';
   select.innerHTML = '<option value="">Selecciona un concierto...</option>';
