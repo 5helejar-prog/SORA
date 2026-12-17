@@ -25,7 +25,7 @@ async function cargarConciertos() {
   data.forEach(c => {
     tbody.innerHTML += `
       <tr>
-        <td>${c.titulo}</td>
+        <td>${c['título']}</td>
         <td>${c.ciudad}</td>
         <td>${c.fecha}</td>
         <td>${c.plazas_disponibles}</td>
@@ -34,7 +34,7 @@ async function cargarConciertos() {
         </td>
       </tr>
     `;
-    select.innerHTML += `<option value="${c.id}">${c.titulo} (${c.ciudad})</option>`;
+    select.innerHTML += `<option value="${c.id}">${c['título']} (${c.ciudad})</option>`;
   });
 }
 
