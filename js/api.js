@@ -45,3 +45,29 @@ function prepararReserva(id) {
 
 // Ejecutar al abrir la página
 document.addEventListener('DOMContentLoaded', cargarConciertos);
+async function enviarReserva(event) {
+  event.preventDefault();
+
+  const usuarioId = parseInt(document.getElementById('reserva-usuario').value, 10);
+  const conciertoId = parseInt(document.getElementById('reserva-concierto').value, 10);
+  const cantidadEntradas = parseInt(document.getElementById('reserva-entradas').value, 10);
+  const mensaje = document.getElementById('reserva-mensaje');
+
+  const { error } = await supabaseClient
+    .from('reservas')
+    .insert([{
+      usuario_id: usuarioId,
+      concierto_id: conciertoId,
+      cantidad_entradas: cantidadEntradas
+    }]);
+
+  if (error) {
+    console.error('Error al reservar:', error);
+    mensaje.innerHTML = `<div class="alert alert-danger mt-3">Error al guardar la reserva: ${error.message}</div>`;
+    return;
+  }
+
+  mensaje.innerHTML = `<div class="alert alert-success mt-3">¡Reserva confirmada (${cantidadEntradas} entradas)! Nos vemos en el concierto.</div>`;
+  event.target.reset();
+}
+
