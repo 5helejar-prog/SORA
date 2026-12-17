@@ -1,5 +1,5 @@
 // Configuración de conexión a Supabase
-const SUPABASE_URL = 'https://aazxowwwuisfcqjkmjrk.supabase.co/rest/v1/';
+const SUPABASE_URL = 'https://aazxowwwuisfcqjkmjrk.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_gUWE_hPUhnP1ssIP6xZz4g_NUycEkBf';
 
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
