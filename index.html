@@ -78,19 +78,26 @@
     <section id="reservas" class="d-none">
       <div class="card bg-black border-secondary p-4 mx-auto" style="max-width: 500px;">
         <h2 class="mb-3">Reservar Entradas</h2>
-        <form id="form-reserva">
+              <form id="form-reserva" onsubmit="enviarReserva(event)">
           <div class="mb-3">
-            <label for="concierto_id" class="form-label">Concierto</label>
-            <select id="concierto_id" class="form-select bg-dark text-light border-secondary" required>
+            <label for="reserva-usuario" class="form-label">ID de usuario</label>
+            <input type="number" id="reserva-usuario" class="form-control bg-dark text-light border-secondary" min="1" required placeholder="Ej: 1">
+          </div>
+          <div class="mb-3">
+            <label for="reserva-concierto" class="form-label">Concierto</label>
+            <select id="reserva-concierto" class="form-select bg-dark text-light border-secondary" required>
               <option value="">Selecciona un concierto...</option>
               <option value="1">Gira SORA - Barcelona</option>
+              <option value="2">Gira SORA - Madrid</option>
+              <option value="3">Gira SORA - Valencia</option>
             </select>
           </div>
           <div class="mb-3">
-            <label for="cantidad" class="form-label">Cantidad de entradas</label>
-            <input type="number" id="cantidad" class="form-control bg-dark text-light border-secondary" min="1" max="10" required>
+            <label for="reserva-entradas" class="form-label">Cantidad de entradas</label>
+            <input type="number" id="reserva-entradas" class="form-control bg-dark text-light border-secondary" min="1" max="10" required>
           </div>
-          <button type="submit" class="btn btn-light w-100">Confirmar reserva</button>
+          <button type="submit" class="btn btn-sora-gold w-100">Confirmar reserva</button>
+          <div id="reserva-mensaje"></div>
         </form>
       </div>
     </section>
