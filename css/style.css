@@ -1,1 +1,134 @@
-/* Estilos de SORA *
+:root {
+  --sora-black: #0a0a0a;
+  --sora-wine: #5a0f1d;
+  --sora-wine-light: #800f2f;
+  --sora-gold: #d4af37;
+  --sora-gold-soft: #e8cf7d;
+  --sora-white: #f5f0eb;
+}
+
+body {
+  background-color: var(--sora-black);
+  background-image: radial-gradient(circle at top center, rgba(90, 15, 29, 0.45) 0%, rgba(10, 10, 10, 1) 60%);
+  color: var(--sora-white);
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Títulos cinematográficos */
+h1, h2, .navbar-brand {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 2px;
+}
+
+/* Barra de navegación */
+.navbar {
+  background-color: rgba(10, 10, 10, 0.92) !important;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.navbar-brand {
+  color: var(--sora-gold) !important;
+  font-weight: 700;
+}
+
+/* Portada (Hero) */
+.hero-sora {
+  background: linear-gradient(135deg, rgba(90, 15, 29, 0.85) 0%, rgba(10, 10, 10, 0.95) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 16px;
+  padding: 4rem 2rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+}
+
+.hero-sora h1 {
+  color: var(--sora-white);
+  font-size: 2.8rem;
+}
+
+.hero-sora .accent-gold {
+  color: var(--sora-gold);
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+}
+
+/* Botones dorados y granates */
+.btn-sora-gold {
+  background-color: var(--sora-gold);
+  color: var(--sora-black);
+  font-weight: 600;
+  border: 1px solid var(--sora-gold);
+  border-radius: 30px;
+  padding: 0.6rem 1.8rem;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.btn-sora-gold:hover {
+  background-color: transparent;
+  color: var(--sora-gold);
+}
+
+.btn-sora-outline {
+  background-color: transparent;
+  color: var(--sora-white);
+  border: 1px solid var(--sora-gold);
+  border-radius: 30px;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.btn-sora-outline:hover {
+  background-color: var(--sora-wine-light);
+  border-color: var(--sora-wine-light);
+  color: var(--sora-white);
+}
+
+/* Tarjetas de álbumes */
+.album-card {
+  background: linear-gradient(180deg, #161012 0%, #0d0a0b 100%);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.album-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--sora-gold);
+  box-shadow: 0 15px 30px rgba(90, 15, 29, 0.55);
+}
+
+.album-card img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.album-badge {
+  background-color: var(--sora-wine);
+  color: var(--sora-gold-soft);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Tabla de Conciertos de Supabase */
+.table-dark {
+  --bs-table-bg: #120d0e;
+  --bs-table-striped-bg: #1a1114;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.table-dark thead th {
+  background-color: var(--sora-wine);
+  color: var(--sora-gold-soft);
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  border-bottom: 1px solid var(--sora-gold);
+}
+
