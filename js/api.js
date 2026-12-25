@@ -24,12 +24,30 @@ async function actualitzarEstatSessio() {
   const estat = document.getElementById('estado-sesion');
   const btnLogin = document.getElementById('btn-nav-login');
   const btnLogout = document.getElementById('btn-logout');
+  const inputUsuario = document.getElementById('reserva-usuario');
 
   if (estat) {
     estat.textContent = user ? `Sessió: ${user.email}` : 'Invitado';
   }
   btnLogin?.classList.toggle('d-none', Boolean(user));
   btnLogout?.classList.toggle('d-none', !user);
+
+  if (inputUsuario) {
+    if (user) {
+      const { data: perfil } = await sb
+        .from('usuarios')
+        .select('id')
+        .eq('email', user.email)
+        .maybeSingle();
+
+      inputUsuario.value = perfil ? String(perfil.id) : '';
+      if (!perfil) {
+        mostrarAlerta('No s\'ha trobat cap usuari amb aquest correu a la taula usuarios.', 'warning');
+      }
+    } else {
+      inputUsuario.value = '';
+    }
+  }
 
   if (user) {
     await carregarMisReservas();
